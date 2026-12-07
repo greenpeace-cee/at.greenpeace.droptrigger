@@ -1,0 +1,17 @@
+name: "Run unit tests"
+
+on:
+  push:
+    branches:
+      - master
+  pull_request:
+
+jobs:
+  tests:
+    uses: greenpeace-cee/civi-ci/.github/workflows/tests.yml@main
+    with:
+      civicrm: '["5.69"]'
+      php: '["7.4"]'
+      build-type: '["drupal-clean"]'
+      test-script: |
+        CIVICRM_UF=UnitTests phpunit9 --log-junit "$JUNIT_DIR/phpunit.xml"
