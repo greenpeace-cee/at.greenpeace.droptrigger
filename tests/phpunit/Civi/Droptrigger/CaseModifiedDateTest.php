@@ -2,9 +2,7 @@
 
 namespace Civi\Droptrigger;
 
-use Civi\Test;
-use Civi\Test\HeadlessInterface;
-use PHPUnit\Framework\TestCase;
+use Civi\Droptrigger\Test\DroptriggerTestCase;
 
 /**
  * After a trigger rebuild, updating or deleting a case's activities leaves the
@@ -15,7 +13,7 @@ use PHPUnit\Framework\TestCase;
  *
  * @group headless
  */
-class CaseModifiedDateTest extends TestCase implements HeadlessInterface {
+class CaseModifiedDateTest extends DroptriggerTestCase {
 
   private const OLD_DATE = '2000-01-01 00:00:00';
 
@@ -33,13 +31,6 @@ class CaseModifiedDateTest extends TestCase implements HeadlessInterface {
    * @var int
    */
   private $caseId;
-
-  public function setUpHeadless() {
-    return Test::headless()
-      ->install(['civi_case'])
-      ->installMe(__DIR__)
-      ->apply();
-  }
 
   protected function tearDown(): void {
     if ($this->transaction) {
@@ -87,12 +78,7 @@ class CaseModifiedDateTest extends TestCase implements HeadlessInterface {
     $this->fileOnCase($this->createActivity());
     $this->assertNotSame(self::OLD_DATE, $this->getCaseModifiedDate());
 
-    $activityInsertTriggers = \CRM_Core_DAO::singleValueQuery(
-      "SELECT COUNT(*) FROM information_schema.TRIGGERS
-       WHERE TRIGGER_SCHEMA = DATABASE() AND EVENT_OBJECT_TABLE = 'civicrm_activity'
-         AND ACTION_TIMING = 'BEFORE' AND EVENT_MANIPULATION = 'INSERT'"
-    );
-    $this->assertEquals(1, $activityInsertTriggers);
+    $this->assertContains('BEFORE INSERT', $this->getActivityTriggers());
   }
 
   private function setUpCase(): void {

@@ -1,9 +1,7 @@
 # Drop CiviCRM Database Triggers
 
-This extension allows the removal of database triggers set by CiviCRM,
-using the `hook_civicrm_triggerInfo` hook. 
-
-> **WARNING**: The extension is currently hardcoded to remove the `civicrm_activity_before_update` trigger.
+This extension drops database triggers set by CiviCRM, using the
+`hook_civicrm_triggerInfo` hook.
 
 The extension is licensed under [AGPL-3.0](LICENSE.txt).
 
@@ -36,13 +34,23 @@ git clone https://github.com/greenpeace-cee/at.greenpeace.droptrigger.git
 cv en droptrigger
 ```
 
-## Usage
+## Configuration
 
-1. Install the extension
-2. Visit http://example.com/civicrm/menu/rebuild?reset=1&triggerRebuild=1 to rebuild triggers
-3. Unwanted triggers will be removed
+The setting `droptrigger_rules` lists the triggers to drop. By default, it drops
+CiviCRM's trigger that updates the modified date of a case when one of its
+activities is updated or deleted. That trigger slows down bulk updates of
+activities.
 
-## Known Issues
+A rule maps keys of a trigger as declared in `hook_civicrm_triggerInfo`
+(`table`, `when`, `event`, `sql`) to regular expressions. A trigger is dropped
+if all patterns of at least one rule match. Lists, such as several events, are
+matched as one comma-separated string. The default:
 
-* The list of triggers to be removed is currently hardcoded in `droptrigger_civicrm_triggerInfo`.
-  This should be moved to a setting.
+```json
+[{"table": "/^civicrm_activity$/", "when": "/^BEFORE$/", "sql": "/civicrm_case/"}]
+```
+
+The setting applies to all domains and has no form. Change it with the
+`Setting` API, which validates the rules and rebuilds the triggers. If you set
+it in `civicrm.settings.php`, rebuild the triggers yourself
+(`cv flush --triggers`). Invalid rules drop no triggers and log an error.
