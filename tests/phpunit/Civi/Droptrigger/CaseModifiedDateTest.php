@@ -51,7 +51,7 @@ class CaseModifiedDateTest extends DroptriggerTestCase {
    * @dataProvider rebuildProvider
    */
   public function testUpdateAndDeleteKeepCaseModifiedDate(?string $table): void {
-    \CRM_Core_DAO::triggerRebuild($table);
+    \Civi::service('sql_triggers')->rebuild($table);
     $this->setUpCase();
     $activityId = $this->createActivity();
     $this->fileOnCase($activityId);
@@ -69,7 +69,7 @@ class CaseModifiedDateTest extends DroptriggerTestCase {
    * @dataProvider rebuildProvider
    */
   public function testOtherTriggersAreKept(?string $table): void {
-    \CRM_Core_DAO::triggerRebuild($table);
+    \Civi::service('sql_triggers')->rebuild($table);
     $this->setUpCase();
     $this->setCaseModifiedDate(self::OLD_DATE);
 

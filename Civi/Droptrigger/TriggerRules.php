@@ -68,7 +68,7 @@ class TriggerRules {
    * Post-change callback of the droptrigger_rules setting.
    */
   public static function onChange(): void {
-    \CRM_Core_DAO::triggerRebuild();
+    \Civi::rebuild(['triggers' => TRUE])->execute();
   }
 
   private static function matches(array $rule, array $trigger): bool {

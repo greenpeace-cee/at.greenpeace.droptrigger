@@ -91,7 +91,7 @@ class TriggerRulesTest extends DroptriggerTestCase {
 
   private function resetRules(): void {
     \Civi::settings()->revert('droptrigger_rules');
-    \CRM_Core_DAO::triggerRebuild();
+    \Civi::rebuild(['triggers' => TRUE])->execute();
   }
 
   private function setRules($rules): void {
