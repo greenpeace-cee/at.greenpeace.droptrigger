@@ -101,12 +101,13 @@ class CaseModifiedDateTest extends DroptriggerTestCase {
       ->addValue('last_name', 'Client')
       ->execute()
       ->single()['id'];
-    $this->caseId = (int) civicrm_api3('Case', 'create', [
-      'contact_id' => $this->clientId,
-      'case_type_id' => 'droptrigger_test',
-      'subject' => 'Test case',
-      'status_id' => 'Open',
-    ])['id'];
+    $this->caseId = \Civi\Api4\CiviCase::create(FALSE)
+      ->addValue('contact_id', $this->clientId)
+      ->addValue('case_type_id:name', 'droptrigger_test')
+      ->addValue('subject', 'Test case')
+      ->addValue('status_id:name', 'Open')
+      ->execute()
+      ->single()['id'];
   }
 
   private function createActivity(): int {
