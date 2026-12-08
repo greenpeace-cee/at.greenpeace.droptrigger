@@ -2,7 +2,7 @@
 <extension key="at.greenpeace.droptrigger" type="module">
   <file>droptrigger</file>
   <name>Drop Database Triggers</name>
-  <description>Drop unwanted database triggers set by CiviCRM or extensions.</description>
+  <description>Drop unwanted database triggers set by CiviCRM.</description>
   <license>AGPL-3.0</license>
   <maintainer>
     <author>Patrick Figel</author>
@@ -14,18 +14,28 @@
     <url desc="Support">https://github.com/greenpeace-cee/at.greenpeace.droptrigger/issues</url>
     <url desc="Licensing">http://www.gnu.org/licenses/agpl-3.0.html</url>
   </urls>
-  <releaseDate>2024-09-11</releaseDate>
-  <version>1.0.0</version>
-  <develStage>stable</develStage>
+  <releaseDate>2026-12-07</releaseDate>
+  <version>2.0.0-alpha.1</version>
+  <develStage>alpha</develStage>
   <compatibility>
-    <ver>5.69</ver>
+    <ver>6.21</ver>
   </compatibility>
+  <php_compatibility>
+    <ver>8.5</ver>
+  </php_compatibility>
+  <smarty_compatibility>
+    <ver>5</ver>
+  </smarty_compatibility>
   <comments/>
   <civix>
     <namespace>CRM/Droptrigger</namespace>
-    <format>23.02.1</format>
+    <format>26.10.3</format>
   </civix>
   <classloader>
     <psr4 prefix="Civi\" path="Civi"/>
   </classloader>
+  <mixins>
+    <mixin>setting-php@1.0.0</mixin>
+    <mixin>scan-classes@1.0.0</mixin>
+  </mixins>
 </extension>
