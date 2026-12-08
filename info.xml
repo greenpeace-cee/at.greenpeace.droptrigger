@@ -2,7 +2,7 @@
 <extension key="at.greenpeace.droptrigger" type="module">
   <file>droptrigger</file>
   <name>Drop Database Triggers</name>
-  <description>Drop unwanted database triggers set by CiviCRM or extensions.</description>
+  <description>Drop unwanted database triggers set by CiviCRM.</description>
   <license>AGPL-3.0</license>
   <maintainer>
     <author>Patrick Figel</author>
