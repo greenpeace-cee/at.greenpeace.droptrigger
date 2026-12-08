@@ -1,5 +1,7 @@
 # Drop CiviCRM Database Triggers
 
+[![Run unit tests](https://github.com/greenpeace-cee/at.greenpeace.droptrigger/actions/workflows/unit-tests.yml/badge.svg)](https://github.com/greenpeace-cee/at.greenpeace.droptrigger/actions/workflows/unit-tests.yml)
+
 This extension drops database triggers set by CiviCRM, using the
 `hook_civicrm_triggerInfo` hook.
 
@@ -7,8 +9,8 @@ The extension is licensed under [AGPL-3.0](LICENSE.txt).
 
 ## Requirements
 
-* PHP v5.6+
-* CiviCRM 5.7+
+* PHP 8.5+
+* CiviCRM 6.21+
 
 ## Installation (Web UI)
 
@@ -54,3 +56,11 @@ The setting applies to all domains and has no form. Change it with the
 `Setting` API, which validates the rules and rebuilds the triggers. If you set
 it in `civicrm.settings.php`, rebuild the triggers yourself
 (`cv flush --triggers`). Invalid rules drop no triggers and log an error.
+
+## Development
+
+Run the tests in a buildkit/civibuild environment:
+
+```bash
+CIVICRM_UF=UnitTests phpunit9
+```
